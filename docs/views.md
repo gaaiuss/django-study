@@ -27,3 +27,8 @@ in your views. For more details see:
 
 For information about filters:
 [Django Field Lookups](https://docs.djangoproject.com/en/6.1/topics/db/queries/#field-lookups)
+
+# Class Based Views
+
+[Class Based Views Docs](https://docs.djangoproject.com/pt-br/4.0/topics/class-based-views/)
+[Class Based Views Inheritance Docs](https://docs.djangoproject.com/pt-br/4.0/ref/class-based-views/)
