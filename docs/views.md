@@ -30,5 +30,6 @@ For information about filters:
 
 # Class Based Views
 
-[Class Based Views Docs](https://docs.djangoproject.com/pt-br/4.0/topics/class-based-views/)
-[Class Based Views Inheritance Docs](https://docs.djangoproject.com/pt-br/4.0/ref/class-based-views/)
+[Class Based Views Docs](https://docs.djangoproject.com/pt-br/6.1/topics/class-based-views/)
+
+[Class Based Views Inheritance Docs](https://docs.djangoproject.com/pt-br/6.1/ref/class-based-views/)
