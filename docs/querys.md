@@ -52,3 +52,49 @@ SELECT "recipes_recipe"."id",
 FROM "recipes_recipe"
 LIMIT 1 -- Here (recipes[o])
 ```
+
+## Q
+
+When you want a query with the or statement we can use the Q class from
+`from django.db.models import Q`.
+
+```python
+def get_queryset(self) -> QuerySet[Any, Any]:
+    qs = super().get_queryset()
+    search_term = self.request.GET.get("q", "").strip()
+
+    if not search_term:
+        raise Http404
+
+    return qs.filter(
+        Q(
+            Q(title__icontains=search_term) | Q(description__icontains=search_term),
+        ),
+    )
+```
+
+## F
+
+When you want to reference a field from an object we can use F from
+`from django.db.models import F`.
+
+```python
+def theory(request, *args, **kwargs):
+    recipes = Recipe.objects.filter(
+        # Here we are filtering the recipes that have the
+        # same id as the author's
+        id=F('author__id'),
+    ).order_by('-id', 'title')[:1]
+```
+
+## values()
+
+Specify the fields that you will actually use can improve performance.
+
+```python
+def theory(request, *args, **kwargs):
+    recipes = Recipe.objects \
+        # Getting only the id, title and author username from the first 10
+        # recipes
+        .values('id', 'title', 'author__username')[:10]
+```
